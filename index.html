@@ -1248,7 +1248,7 @@ body {
                 // 2. Gọi Worker
                 const response = await fetch(WORKER_URL, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: { 'Content-Type': 'application/json', 'X-Client': 'laterano-dich-ios' },
                     body: JSON.stringify({ rawText: rawInput })
                 });
 
