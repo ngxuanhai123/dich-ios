@@ -19,25 +19,41 @@
     <script src="./laterano-pwa.js" defer></script>
     <style>
         body { text-align: center; }
+        .touch-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            align-items: stretch;
+        }
+        @media (min-width: 900px) {
+            .touch-grid {
+                grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+                gap: 24px;
+            }
+        }
         .touch-card {
             background: var(--color-surface, #ffffff);
             color: var(--color-ink, #1e1e1e);
             border: 2.5px solid var(--color-ink, #1e1e1e);
             border-radius: 24px;
             padding: 24px;
-            margin-bottom: 20px;
             box-shadow: var(--shadow-hard, 4px 4px 0 0 #1e1e1e);
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
         }
         .touch-card h3 { margin: 0 0 12px; color: var(--color-ink, #1e1e1e); font-weight: 800; }
         .error { color: #dc2626; font-weight: 800; }
         textarea {
-            width: 100%; height: 120px; margin-top: 8px;
+            width: 100%; min-height: 220px; flex: 1; margin-top: 8px;
             background: var(--color-surface2, #efeee8);
             color: var(--color-ink, #1e1e1e);
             border: 2px solid var(--color-ink, #1e1e1e);
             border-radius: 14px; padding: 12px;
             font-family: inherit; font-weight: 600;
             box-sizing: border-box;
+            resize: vertical;
         }
     </style>
 
@@ -1168,15 +1184,17 @@ body {
 </div>
 
 
-    <div class="phiquiz-main-container" style="max-width:760px;">
-      <div class="touch-card">
-          <h3>Kết quả:</h3>
-          <div id="result" style="font-size: 18px; font-weight: 700; color: var(--color-cyan-deep, #0e9f9b);">Đang xử lý...</div>
-      </div>
+    <div class="phiquiz-main-container">
+      <div class="touch-grid">
+        <div class="touch-card">
+            <h3>Kết quả:</h3>
+            <div id="result" style="font-size: 18px; font-weight: 700; color: var(--color-cyan-deep, #0e9f9b); line-height: 1.6;">Đang xử lý...</div>
+        </div>
 
-      <div class="touch-card">
-          <h3>Debug Info (Chụp cái này gửi mình nếu lỗi):</h3>
-          <textarea id="debugLog" readonly></textarea>
+        <div class="touch-card">
+            <h3>Debug Info (Chụp cái này gửi mình nếu lỗi):</h3>
+            <textarea id="debugLog" readonly></textarea>
+        </div>
       </div>
       <footer class="hihi-site-footer">
         <span>&copy; 2025 Laterano Study. Được phát triển với</span>
